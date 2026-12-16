@@ -42,12 +42,5 @@
 *.mp3
 *.wav
 
-# Büyük yerel klasörler ve üretilen çıktılar
-Odev8/cell_images/cell_images/
-Odev8/fashion/images/
-Odev8/parcalar/
-Odev8/catboost_info/
-Odev8/bana_her_sey_yakisir/
-
 # Yerel eğitim ve çıktı klasörleri
 catboost_info/

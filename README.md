@@ -1,43 +1,43 @@
-# 06 · Müşteri Segmentasyonu ve Reklam Harcaması Analizi
+# Müşteri Segmentasyonu ve Reklam Analizi
 
-Bu depoda iki farklı iş sorusu için veri hazırlama ve modelleme akışı bulunuyor. İlk çalışma müşterileri satın alma davranışlarına göre anlamlı gruplara ayırıyor. İkinci çalışma reklam bütçesinin kanallara dağılımı ile satışlar arasındaki ilişkiyi inceliyor.
+Müşteri satın alma davranışlarını RFM ve KMeans ile segmentlere ayıran, ikinci bölümde ise reklam bütçesinin kanal bazlı dağılımının satışlarla ilişkisini inceleyen iki veri bilimi projesi.
 
-## Çalışmalar
+## Projeler
 
 ### RFM ve KMeans ile müşteri segmentasyonu
 
-[Customer Segmentation - Clustering.ipynb](Customer%20Segmentation%20-%20Clustering.ipynb) çalışmasında ham sipariş kayıtları önce müşteri, ürün ve sipariş tablolarına ayrılıyor, SQLite üzerinde ilişkilendiriliyor ve temizleniyor. Ardından her müşterinin son alışveriş zamanı, sıklığı ve toplam harcaması hesaplanarak RFM özeti oluşturuluyor.
+[rfm-musteri-segmentasyonu.ipynb](rfm-musteri-segmentasyonu.ipynb) çalışmasında ham sipariş kayıtları müşteri, ürün ve sipariş tablolarına ayrılır, SQLite üzerinde ilişkilendirilir ve temizlenir. Ardından her müşterinin son alışveriş zamanı, alışveriş sıklığı ve toplam harcaması hesaplanarak RFM özeti oluşturulur.
 
-KMeans modeli elbow ve silhouette değerlendirmeleri sonrasında üç segmentte toplanıyor. Notebooktaki yorumlamaya göre bu gruplar `VIP`, `At Risk` ve `Low Spenders` olarak adlandırılıyor. Harcama dağılımı oldukça yoğunlaşmış durumda. En yüksek harcamaya sahip müşterilerin oluşturduğu ilk `%20`lik dilim, toplam gelirin yaklaşık `%63,7`sini karşılıyor.
+KMeans modeli elbow ve silhouette değerlendirmeleri sonrasında üç segmentte toplanır. Notebooktaki yorumlamaya göre bu gruplar `VIP`, `At Risk` ve `Low Spenders` olarak adlandırılır. Harcama dağılımı oldukça yoğunlaşmıştır. En yüksek harcamaya sahip müşterilerin oluşturduğu ilk `%20`lik dilim toplam gelirin yaklaşık `%63,7`sini karşılar.
 
 ### Reklam harcamalarından satış tahmini
 
-[MultipleLinearRegression.ipynb](MultipleLinearRegression.ipynb) çalışmasında TV, radyo ve gazete reklam harcamaları kullanılarak satış değeri tahmin ediliyor. Doğrusal regresyonun yanında ağaç tabanlı modeller de aynı test düzeniyle karşılaştırılıyor.
+[reklam-satis-regresyonu.ipynb](reklam-satis-regresyonu.ipynb) çalışmasında TV, radyo ve gazete reklam harcamaları kullanılarak satış değeri tahmin edilir. Doğrusal regresyonun yanında ağaç tabanlı modeller aynı test düzeniyle karşılaştırılır.
 
-- En yüksek test skoru `R² ≈ 0,988` ile CatBoost modeline ait. Gradient Boosting `0,984`, Random Forest `0,983`, XGBoost `0,972` ve doğrusal regresyon `0,899` seviyesinde.
-- Reklam kanallarının satış üzerindeki göreli önemi yaklaşık olarak TV için `%54,8`, radyo için `%41,4` ve gazete için `%3,8`. Bütçe planlamasında TV ve radyonun baskın, gazetenin ise sınırlı etkili olduğu görülüyor.
+- En yüksek test skoru `R² ≈ 0,988` ile CatBoost modeline aittir. Gradient Boosting `0,984`, Random Forest `0,983`, XGBoost `0,972` ve doğrusal regresyon `0,899` seviyesindedir.
+- Reklam kanallarının satış üzerindeki göreli önemi yaklaşık olarak TV için `%54,8`, radyo için `%41,4` ve gazete için `%3,8` şeklindedir. Bütçe planlamasında TV ve radyo baskın, gazete sınırlı etkilidir.
 
 ## Dosyalar
 
 | Dosya | Açıklama |
 | --- | --- |
-| [Customer Segmentation - Clustering.ipynb](Customer%20Segmentation%20-%20Clustering.ipynb) | Tablo ayrıştırma, SQLite, veri temizleme, RFM, KMeans ve segment gelir analizi |
-| [MultipleLinearRegression.ipynb](MultipleLinearRegression.ipynb) | Reklam harcaması özellikleriyle satış regresyonu ve model karşılaştırması |
+| [rfm-musteri-segmentasyonu.ipynb](rfm-musteri-segmentasyonu.ipynb) | Tablo ayrıştırma, SQLite, veri temizleme, RFM, KMeans ve segment gelir analizi |
+| [reklam-satis-regresyonu.ipynb](reklam-satis-regresyonu.ipynb) | Reklam harcaması özellikleriyle satış regresyonu ve model karşılaştırması |
 
-## Veri seti
+## Veri Seti
 
-| Beklenen dosya | Kullanıldığı çalışma |
+| Beklenen dosya | Kullanıldığı proje |
 | --- | --- |
-| `PBL5recommendationdata.csv` | Customer Segmentation - Clustering.ipynb |
-| `advertising.csv` | MultipleLinearRegression.ipynb |
+| `PBL5recommendationdata.csv` | RFM ve KMeans ile müşteri segmentasyonu |
+| `advertising.csv` | Reklam harcamalarından satış tahmini |
 
-SQLite çalışma dosyaları notebook çalıştırıldığında yeniden üretiliyor ve depoya eklenmedi. Veri setlerini depo köküne koyduktan sonra notebookları sırasıyla çalıştırabilirsiniz.
+SQLite çalışma dosyaları notebook çalıştırıldığında yeniden üretilir ve depoya eklenmez. Veri dosyalarını depo köküne koyduktan sonra notebookları sırasıyla çalıştırabilirsiniz.
 
-## Çalıştırma
+## Kurulum ve Çalıştırma
 
 ```powershell
 python -m pip install pandas numpy scikit-learn matplotlib seaborn catboost xgboost yellowbrick sqlalchemy jupyter
 jupyter notebook
 ```
 
-Notebook içindeki ek kurulum hücreleri, çalışma sırasında ihtiyaç duyulan ek paketleri hatırlatıyor.
+Notebook içindeki ek kurulum hücreleri çalışma sırasında ihtiyaç duyulan ek paketleri belirtir.
